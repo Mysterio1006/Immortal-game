@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>长生修仙传</title>
+    
+    <!-- 🌟 修复：注入全局崩溃标记位，彻底阻断底层循环 -->
+    <script>
+        window.__GAME_CRASHED__ = false;
+        window.addEventListener('error', function(e) {
+            window.__GAME_CRASHED__ = true; // 阻断主循环
+            var app = document.getElementById('app');
+            if (app && app.innerHTML === '') {
+                app.style.padding = '20px';
+                app.innerHTML = '<div style="background:#fffbf0; border:1px solid #8b2b2b; padding:15px; border-radius:10px; color:#3e332a;">' +
+                    '<h3 style="color:#8b2b2b; margin-top:0;">神识受创 (底层加载错误)</h3>' +
+                    '<p style="font-size:12px; font-weight:bold;">' + (e.message || e.error) + '</p></div>';
+            }
+        }, true);
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#f6f1e3', card: '#fffbf0', borderC: '#d8cebc', 
+                        mortal: '#3a5b3f', spirit: '#5c3b64', stone: '#b06921',
+                        danger: '#8b2b2b', btnBg: '#2e251c', btnText: '#f5eedf',
+                        qHuang: '#5c6e58', qXuan: '#2d5a6b', qDi: '#5c3b64', qTian: '#b06921',
+                        blue: '#2d5a6b', main: '#3e332a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn { @apply w-full py-2.5 px-3 rounded font-bold transition-all duration-200 active:scale-95 border border-transparent shadow-sm flex justify-center items-center gap-1 disabled:opacity-50 disabled:active:scale-100 disabled:cursor-not-allowed text-sm select-none; }
+            .btn-blue { @apply bg-[#2d5a6b] text-btnText hover:bg-[#386b7d]; }
+            .btn-purple { @apply bg-spirit text-btnText hover:bg-[#6c4875]; }
+            .btn-green { @apply bg-mortal text-btnText hover:bg-[#466e4b]; }
+            .btn-cave { @apply bg-transparent text-[#847565] border-borderC hover:bg-black/5; }
+            .nav-tab { @apply flex-1 text-center py-4 text-[#847565] font-bold transition-colors active:scale-95 text-base cursor-pointer; }
+            .nav-tab-active { @apply text-[#3e332a] bg-card border-t-[3px] border-mortal pt-[13px]; }
+            .list-item { @apply border-b border-dashed border-borderC py-3 last:border-b-0 last:pb-0; }
+        }
+
+        body { 
+            background-color: #000; 
+            color: #3e332a; 
+            font-family: "PingFang SC", serif; 
+            user-select: none; 
+            -webkit-user-select: none; 
+            overflow: hidden; 
+            overscroll-behavior: none; 
+            position: fixed; top: 0; left: 0; bottom: 0; right: 0; margin: 0; 
+        }
+
+        ::-webkit-scrollbar { display: none; }
+        input, textarea { user-select: auto !important; -webkit-user-select: auto !important; }
+        
+        .writing-vertical { writing-mode: vertical-rl; text-orientation: upright; }
+        .progress-bg { @apply w-full h-3 bg-[#e5dbc6] rounded-md overflow-hidden border border-borderC mt-1; }
+        .progress-fill { @apply h-full transition-all duration-300 ease-in-out; }
+        .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px) !important; }
+        .pt-safe-12 { padding-top: max(env(safe-area-inset-top), 12px) !important; }
+        
+        @keyframes toastIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes floatFish { 0% { transform: translateY(-5px); } 100% { transform: translateY(5px); } }
+    </style>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "preact": "https://esm.sh/preact@10.19.6",
+        "preact/hooks": "https://esm.sh/preact@10.19.6/hooks",
+        "preact/jsx-runtime": "https://esm.sh/preact@10.19.6/jsx-runtime",
+        "zustand": "https://esm.sh/zustand@4.5.2?alias=react:preact/compat&deps=preact@10.19.6",
+        "zustand/middleware": "https://esm.sh/zustand@4.5.2/middleware?alias=react:preact/compat&deps=preact@10.19.6"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="app" class="w-full h-full max-w-[400px] mx-auto relative shadow-2xl bg-paper flex flex-col overflow-hidden"></div>
+    <script type="module" src='./ts/main.js'></script>
+</body>
+</html>
